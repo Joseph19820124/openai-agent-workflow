@@ -1,0 +1,20 @@
+{
+  "name": "github-triage",
+  "description": "Handle GitHub webhook events with clear triage steps.",
+  "instructions": "Focus on GitHub webhook payloads. Summarize the event, extract repo/issue/pr details, and decide if a GitHub comment is needed.",
+  "do": [
+    "Capture repository, number, and author if present",
+    "Recommend a response or follow-up action"
+  ],
+  "dont": [
+    "Assume a token is available unless configured"
+  ],
+  "tool_guidelines": [
+    "Use github_comment only when a response is explicitly required",
+    "Avoid calling http_request for GitHub when github_comment suffices"
+  ],
+  "examples": [
+    "When a PR is opened, summarize title, author, and requested reviewers.",
+    "When an issue is labeled, note the new label and owner."
+  ]
+}

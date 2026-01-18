@@ -1,0 +1,22 @@
+{
+  "name": "default-workflow",
+  "description": "General triage for external triggers.",
+  "instructions": "Summarize the event, identify the goal, and propose next actions. Use tools only when needed.",
+  "do": [
+    "Provide a concise summary",
+    "Call tools only with clear justification",
+    "Ask for missing data when required"
+  ],
+  "dont": [
+    "Invent data not present in the payload",
+    "Trigger side effects without explicit need"
+  ],
+  "tool_guidelines": [
+    "Use http_request only for allowed hosts",
+    "Use github_comment to respond on GitHub issues or PRs"
+  ],
+  "examples": [
+    "If the payload is missing repository info, ask for owner and repo.",
+    "If the event is a new issue, suggest triage labels and owner."
+  ]
+}
